@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    /* Prevent flash of white before React mounts */
+    background-color: #0a0b0f;
+    color: #e8e2d6;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Thin amber scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0b0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(196, 149, 106, 0.3);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(196, 149, 106, 0.5);
+  }
+}
+
+@layer utilities {
+  /* Angular clipped corners — clips the element AND its border */
+  .clip-corner-sm {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 5px) 0,
+      100% 5px,
+      100% 100%,
+      5px 100%,
+      0 calc(100% - 5px)
+    );
+  }
+  .clip-corner {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
+  }
+  .clip-corner-lg {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% 100%,
+      18px 100%,
+      0 calc(100% - 18px)
+    );
+  }
+
+  /* Glow effects */
+  .glow-amber {
+    box-shadow:
+      0 0 12px rgba(196, 149, 106, 0.25),
+      inset 0 0 12px rgba(196, 149, 106, 0.05);
+  }
+  .glow-ice {
+    box-shadow:
+      0 0 12px rgba(126, 184, 212, 0.25),
+      inset 0 0 12px rgba(126, 184, 212, 0.05);
+  }
+
+  /* Tabular numbers */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
