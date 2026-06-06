@@ -2,7 +2,7 @@
 
 dev:
 	@echo "Starting backend (uvicorn) and frontend (vite)..."
-	uvicorn backend.app.main:app --reload --port 8000 &
+	. .venv/bin/activate && uvicorn backend.app.main:app --reload --port 8000 &
 	cd frontend && npm run dev
 
 docker:
